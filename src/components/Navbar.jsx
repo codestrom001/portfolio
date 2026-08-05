@@ -1,83 +1,241 @@
-import { NavLink } from "react-router-dom";
-import { useTheme } from "../context/ThemeContext";
+import { Sparkles } from "lucide-react";
+
 
 function Navbar() {
-  const { theme, toggleTheme } = useTheme();
+
+
+  const links = [
+
+    {
+      name: "Home",
+      href: "#hero"
+    },
+
+    {
+      name: "About",
+      href: "#about"
+    },
+
+    {
+      name: "Skills",
+      href: "#skills"
+    },
+
+    {
+      name: "Journey",
+      href: "#journey"
+    },
+
+    {
+      name: "Projects",
+      href: "#projects"
+    },
+
+    {
+      name: "Certificates",
+      href: "#certificates"
+    },
+
+    {
+      name: "GitHub",
+      href: "#github"
+    },
+
+    {
+      name: "Contact",
+      href: "#contact"
+    }
+
+  ];
+
+
 
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "12px 30px",
-        background: "#2563eb",
-        color: "white",
-        position: "sticky",
-        top: 0,
-        zIndex: 100,
-      }}
-    >
-      {/* LOGO */}
-      <h2 style={{ color: "white", fontSize: "20px", fontWeight: "bold" }}>
-        L.R
-      </h2>
 
-      {/* NAV LINKS */}
-      <div
-        style={{
-          display: "flex",
-          gap: "20px",
-          alignItems: "center",
-        }}
-      >
-        <NavLink to="/" className="nav-item">
-          🏠 <span className="nav-label">Home</span>
-        </NavLink>
+    <header className="
+      fixed
+      top-0
+      left-0
+      w-full
+      z-50
+      backdrop-blur-xl
+      bg-[#1B1B1E]/70
+      border-b
+      border-white/10
+    ">
 
-        <NavLink to="/about" className="nav-item">
-          👤 <span className="nav-label">About</span>
-        </NavLink>
 
-        <NavLink to="/projects" className="nav-item">
-          📁 <span className="nav-label">Projects</span>
-        </NavLink>
+      <nav className="
+        max-w-7xl
+        mx-auto
+        flex
+        items-center
+        justify-center
+        px-3
+        sm:px-6
+        py-4
+        relative
+      ">
 
-        <NavLink to="/skills" className="nav-item">
-          🧠 <span className="nav-label">Skills</span>
-        </NavLink>
 
-        <NavLink to="/feedback" className="nav-item">
-          ⭐ <span className="nav-label">Feedback</span>
-        </NavLink>
+        {/* Logo */}
 
-        <NavLink to="/contact" className="nav-item">
-          📞 <span className="nav-label">Contact</span>
-        </NavLink>
+        <a
 
-        {/* RESUME DOWNLOAD (FIXED REAL WAY) */}
-        <a href="/resume.pdf" download className="nav-item">
-          📄 <span className="nav-label">Resume</span>
+          href="#hero"
+
+          className="
+            absolute
+            left-3
+            sm:left-6
+            font-bold
+            text-[#D8DBE2]
+          "
+
+        >
+
+
+          {/* Mobile + Tablet Logo */}
+
+          <span className="
+            block
+            md:hidden
+            text-xl
+          ">
+
+            L.R
+
+          </span>
+
+
+
+
+
+          {/* Desktop Logo */}
+
+          <span className="
+            hidden
+            md:block
+            text-2xl
+          ">
+
+            Lima
+            <span className="text-[#58A4B0]">
+              Rahimzai
+            </span>
+
+          </span>
+
+
         </a>
 
-        {/* THEME BUTTON */}
+
+
+
+
+
+
+
+        {/* Navigation Links */}
+
+        <ul className="
+          flex
+          items-center
+          gap-2
+          sm:gap-4
+          md:gap-8
+        ">
+
+
+          {links.map((item)=>(
+
+
+            <li key={item.name}>
+
+
+              <a
+
+                href={item.href}
+
+                className="
+                  text-[10px]
+                  sm:text-xs
+                  md:text-base
+                  text-[#A9BCD0]
+                  font-medium
+                  transition
+                  hover:text-[#58A4B0]
+
+                  relative
+
+                  after:absolute
+                  after:left-0
+                  after:-bottom-2
+                  after:h-[2px]
+                  after:w-0
+                  after:bg-[#58A4B0]
+                  after:transition-all
+
+                  hover:after:w-full
+                "
+
+              >
+
+                {item.name}
+
+              </a>
+
+
+            </li>
+
+
+          ))}
+
+
+        </ul>
+
+
+
+
+
+
+
+
+        {/* Right Icon */}
+
         <button
-          onClick={toggleTheme}
-          style={{
-            padding: "6px 10px",
-            border: "none",
-            borderRadius: "6px",
-            cursor: "pointer",
-            background: "white",
-            color: "#2563eb",
-            fontWeight: "bold",
-          }}
+
+          className="
+            absolute
+            right-3
+            sm:right-6
+            text-[#58A4B0]
+            hover:scale-110
+            hover:rotate-12
+            transition
+            duration-300
+          "
+
         >
-          {theme === "light" ? "🌙" : "☀"}
+
+          <Sparkles
+            size={20}
+            className="sm:w-6 sm:h-6"
+          />
+
         </button>
-      </div>
-    </nav>
+
+
+
+
+      </nav>
+
+
+    </header>
+
   );
+
 }
+
 
 export default Navbar;

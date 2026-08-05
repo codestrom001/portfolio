@@ -1,33 +1,46 @@
-import p from "../assets/p.png";
+import Hero from "../components/Hero";
+import About from "../components/About";
+import TechStack from "../components/TechStack";
+import Journey from "../components/Journey";
+import ProjectsSection from "../components/ProjectsSection";
+import Certificates from "../components/Certificates";
+import GitHubSection from "../components/GitHubSection";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+import ScrollTop from "../components/ScrollTop";
+
 
 function Home() {
+
   return (
-    <main className="home">
 
-      <section className="hero">
+    <main>
 
-        <div className="hero-image-left">
-          <img src={p} alt="Lima Rahimzai" />
-        </div>
+      <Hero />
 
-        <div className="hero-text">
-          <h1>Hi, I'm Lima Rahimzai</h1>
-          <h2>Frontend Developer | React Developer | AI Learner</h2>
+      <About />
 
-          <p>
-            I build modern, responsive, and interactive web applications using React.
-          </p>
+      <TechStack />
 
-          <div className="hero-buttons">
-            <a href="/projects" className="btn">View Projects</a>
-            <a href="/contact" className="btn btn-outline">Contact Me</a>
-          </div>
-        </div>
+      <Journey />
 
-      </section>
+      <ProjectsSection />
+
+      <Certificates />
+
+      <GitHubSection />
+
+      <Contact />
+
+      <Footer />
+
+      <ScrollTop />
 
     </main>
+
   );
+
 }
+
 
 export default Home;
