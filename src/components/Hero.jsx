@@ -1,5 +1,5 @@
 import { ArrowRight, Code2, Sparkles, Send } from "lucide-react";
-import profile from "../assets/profile.png";
+import profile from "../assets/profile.jpg";
 
 function Hero() {
   return (
