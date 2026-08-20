@@ -8,9 +8,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 
-
 function TechStack() {
-
   const categories = [
     {
       title: "Frontend",
@@ -61,105 +59,82 @@ function TechStack() {
     },
   ];
 
-
   return (
-
-    <section 
+    <section
       id="skills"
-      className="px-6 py-24 bg-[#1B1B1E]"
+      className="px-6 pt-14 pb-24 bg-[#1B1B1E]"
     >
-
       <div className="max-w-7xl mx-auto">
-
 
         {/* Header */}
         <motion.div
-
           initial={{
-            opacity:0,
-            y:-40
+            opacity: 0,
+            y: -40,
           }}
-
           whileInView={{
-            opacity:1,
-            y:0
+            opacity: 1,
+            y: 0,
           }}
-
           viewport={{
-            once:true
+            once: true,
           }}
-
           transition={{
-            duration:0.8
+            duration: 0.8,
           }}
-
           className="text-center mb-16"
-
         >
-
-          <p className="
-            text-[#58A4B0]
-            uppercase
-            tracking-[0.25em]
-            text-sm
-            font-semibold
-          ">
+          <p
+            className="
+              text-[#58A4B0]
+              uppercase
+              tracking-[0.25em]
+              text-sm
+              font-semibold
+            "
+          >
             Skills
           </p>
 
-
-          <h2 className="
-            mt-4
-            text-4xl
-            md:text-5xl
-            font-bold
-            text-[#D8DBE2]
-          ">
+          <h2
+            className="
+              mt-4
+              text-4xl
+              md:text-5xl
+              font-bold
+              text-[#D8DBE2]
+            "
+          >
             Technologies I Use
           </h2>
-
-
         </motion.div>
 
-
-
-
-
         {/* Cards */}
-        <div className="
-          grid
-          md:grid-cols-2
-          gap-8
-        ">
-
-
-          {categories.map((category,index)=>(
-
-
+        <div
+          className="
+            grid
+            md:grid-cols-2
+            gap-8
+          "
+        >
+          {categories.map((category, index) => (
             <motion.div
-
               key={category.title}
-
               initial={{
-                opacity:0,
-                y:50
+                opacity: 0,
+                y: 50,
               }}
-
               whileInView={{
-                opacity:1,
-                y:0
+                opacity: 1,
+                y: 0,
               }}
-
               viewport={{
-                once:true
+                once: true,
               }}
-
               transition={{
-                duration:0.6,
-                delay:index*0.15
+                duration: 0.6,
+                delay: index * 0.15,
               }}
-
-
               className="
                 group
                 p-8
@@ -174,56 +149,47 @@ function TechStack() {
                 hover:border-[#58A4B0]/60
                 hover:shadow-[0_25px_60px_rgba(88,164,176,0.2)]
               "
-
             >
-
-
-              <div className="
-                flex
-                items-center
-                gap-4
-                mb-6
-              "> 
-
-
-                <div className="
-                  p-3
-                  rounded-xl
-                  bg-[#58A4B0]/10
-                  text-[#58A4B0]
-                ">
+              <div
+                className="
+                  flex
+                  items-center
+                  gap-4
+                  mb-6
+                "
+              >
+                <div
+                  className="
+                    p-3
+                    rounded-xl
+                    bg-[#58A4B0]/10
+                    text-[#58A4B0]
+                  "
+                >
                   {category.icon}
                 </div>
 
-
-                <h3 className="
-                  text-2xl
-                  font-bold
-                  text-[#D8DBE2]
-                ">
+                <h3
+                  className="
+                    text-2xl
+                    font-bold
+                    text-[#D8DBE2]
+                  "
+                >
                   {category.title}
                 </h3>
-
-
               </div>
 
-
-
-
-
-              <div className="
-                flex
-                flex-wrap
-                gap-3
-              "> 
-
-
-                {category.skills.map((skill)=>(
-
+              <div
+                className="
+                  flex
+                  flex-wrap
+                  gap-3
+                "
+              >
+                {category.skills.map((skill) => (
                   <span
-
                     key={skill}
-
                     className="
                       px-4
                       py-2
@@ -237,35 +203,17 @@ function TechStack() {
                       duration-300
                       group-hover:border-[#58A4B0]/40
                     "
-
                   >
-
                     {skill}
-
                   </span>
-
                 ))}
-
-
               </div>
-
-
             </motion.div>
-
-
           ))}
-
-
         </div>
-
-
       </div>
-
-
     </section>
-
   );
 }
-
 
 export default TechStack;

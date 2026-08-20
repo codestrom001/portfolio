@@ -1,252 +1,464 @@
 import { motion } from "framer-motion";
-import { Mail, Globe, Rocket } from "lucide-react";
-
+import {
+  Mail,
+  ArrowUpRight,
+} from "lucide-react";
 
 function Contact() {
-
-
   const socials = [
-
     {
       name: "LinkedIn",
       link: "https://www.linkedin.com/in/lima-rahimzai-aa8690410",
-      icon: "in"
+      icon: "in",
     },
 
     {
-      name: "YaganKar",
-      link: "https://yagankar.com/profiles/LimaRahimzai",
-      icon: <Globe size={30} />
+      name: "Email",
+      link: "mailto:limarahimzai@gmail.com",
+      icon: <Mail size={22} />,
     },
 
     {
       name: "Facebook",
       link: "https://www.facebook.com/profile.php?id=61592411535068",
-      icon: "f"
+      icon: "f",
     },
 
     {
       name: "X",
-      link: "https://x.com/Code_Strom",
-      icon: "𝕏"
-    }
-
+      link: "https://x.com/Lima__Dev",
+      icon: "𝕏",
+    },
   ];
 
-
-
   return (
-
     <section
       id="contact"
       className="
-      px-6
-      py-24
-      bg-[#1B1B1E]
+        relative
+        overflow-hidden
+        px-6
+        py-20
+        bg-[#1B1B1E]
       "
     >
 
+      {/* Background Glow */}
 
-      <div className="
-        max-w-5xl
-        mx-auto
-      ">
+      <div
+        className="
+          absolute
+          top-1/2
+          left-1/2
+          -translate-x-1/2
+          -translate-y-1/2
+          w-[500px]
+          h-[300px]
+          rounded-full
+          bg-[#58A4B0]/10
+          blur-[120px]
+          pointer-events-none
+        "
+      />
 
+      <div className="relative max-w-5xl mx-auto">
+
+        {/* Main Card */}
 
         <motion.div
-
           initial={{
-            opacity:0,
-            y:40
+            opacity: 0,
+            y: 40,
           }}
-
           whileInView={{
-            opacity:1,
-            y:0
+            opacity: 1,
+            y: 0,
           }}
-
           viewport={{
-            once:true
+            once: true,
           }}
-
           transition={{
-            duration:0.6
+            duration: 0.7,
           }}
-
           className="
-          rounded-[2.5rem]
-          border
-          border-white/10
-          bg-white/[0.04]
-          backdrop-blur-xl
-          p-10
-          text-center
+            relative
+            overflow-hidden
+            rounded-[2rem]
+            border
+            border-white/10
+            bg-white/[0.035]
+            backdrop-blur-2xl
+            px-6
+            py-10
+            md:px-12
+            md:py-12
+            shadow-[0_30px_100px_rgba(0,0,0,0.35)]
           "
-
         >
 
+          {/* Top Accent */}
 
-          <p className="
-          text-[#58A4B0]
-          uppercase
-          tracking-[0.3em]
-          text-sm
-          ">
-            Contact
-          </p>
-
-
-
-          <h2 className="
-          mt-4
-          text-4xl
-          md:text-5xl
-          font-bold
-          text-[#D8DBE2]
-          flex
-          justify-center
-          items-center
-          gap-3
-          ">
-
-            Let's Build Something Amazing
-
-            <Rocket 
-              size={34}
-              className="text-[#58A4B0]"
-            />
-
-          </h2>
-
-
-
-
-          <p className="
-          mt-5
-          text-[#A9BCD0]
-          ">
-
-            Have an idea, project, or opportunity?
-            Let's connect and create something great together.
-
-          </p>
-
-
-
-
-          <a
-
-            href="mailto:limarahimzai@gmail.com"
-
+          <div
             className="
-            inline-flex
-            items-center
-            gap-3
-            mt-8
-            px-8
-            py-4
-            rounded-full
-            bg-[#58A4B0]
-            text-[#1B1B1E]
-            font-bold
-            hover:scale-105
-            transition
+              absolute
+              top-0
+              left-1/2
+              -translate-x-1/2
+              w-40
+              h-px
+              bg-gradient-to-r
+              from-transparent
+              via-[#58A4B0]
+              to-transparent
             "
+          />
 
+          {/* Decorative Dot */}
+
+          <div
+            className="
+              absolute
+              top-7
+              right-7
+              w-2
+              h-2
+              rounded-full
+              bg-[#58A4B0]
+              shadow-[0_0_15px_#58A4B0]
+            "
+          />
+
+
+          {/* Header */}
+
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              delay: 0.15,
+              duration: 0.6,
+            }}
+            className="text-center"
           >
 
-            <Mail size={22}/>
+            {/* Status */}
 
-            Email Me
+            <div
+              className="
+                inline-flex
+                items-center
+                gap-2
+                px-4
+                py-2
+                rounded-full
+                border
+                border-[#58A4B0]/20
+                bg-[#58A4B0]/10
+                text-[#58A4B0]
+                text-xs
+                font-semibold
+                uppercase
+                tracking-[0.2em]
+              "
+            >
 
-          </a>
+              <span
+                className="
+                  w-1.5
+                  h-1.5
+                  rounded-full
+                  bg-[#58A4B0]
+                  shadow-[0_0_8px_#58A4B0]
+                "
+              />
+
+              Available to Connect
+
+            </div>
 
 
+            {/* Title */}
+
+            <h2
+              className="
+                mt-6
+                text-4xl
+                md:text-5xl
+                lg:text-6xl
+                font-bold
+                tracking-tight
+                text-[#D8DBE2]
+              "
+            >
+
+              Let's Build
+
+              <span className="text-[#58A4B0]">
+                {" "}Something Amazing.
+              </span>
+
+            </h2>
 
 
+            {/* Description */}
 
-          <div className="
-          grid
-          grid-cols-2
-          md:grid-cols-4
-          gap-5
-          mt-12
-          ">
+            <p
+              className="
+                max-w-2xl
+                mx-auto
+                mt-5
+                text-[#A9BCD0]
+                text-sm
+                md:text-base
+                leading-7
+              "
+            >
+              Have an idea, project, or opportunity?
+              Let's connect, exchange ideas, and turn
+              something interesting into something real.
+            </p>
+
+          </motion.div>
 
 
-            {socials.map((item)=>(
+          {/* Divider */}
 
+          <div
+            className="
+              flex
+              items-center
+              gap-4
+              mt-10
+              mb-7
+            "
+          >
+
+            <div className="h-px flex-1 bg-white/10" />
+
+            <span
+              className="
+                text-[10px]
+                uppercase
+                tracking-[0.25em]
+                text-[#536174]
+              "
+            >
+              Find Me Online
+            </span>
+
+            <div className="h-px flex-1 bg-white/10" />
+
+          </div>
+
+
+          {/* Social Cards */}
+
+          <div
+            className="
+              grid
+              grid-cols-2
+              md:grid-cols-4
+              gap-3
+            "
+          >
+
+            {socials.map((item, index) => (
 
               <motion.a
-
                 key={item.name}
-
                 href={item.link}
+                target={
+                  item.name === "Email"
+                    ? undefined
+                    : "_blank"
+                }
+                rel={
+                  item.name === "Email"
+                    ? undefined
+                    : "noreferrer"
+                }
 
-                target="_blank"
+                initial={{
+                  opacity: 0,
+                  y: 20,
+                }}
 
-                rel="noreferrer"
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+
+                viewport={{
+                  once: true,
+                }}
+
+                transition={{
+                  delay: 0.3 + index * 0.08,
+                  duration: 0.5,
+                }}
 
                 whileHover={{
-                  y:-8
+                  y: -5,
                 }}
 
                 className="
-                flex
-                flex-col
-                items-center
-                gap-3
-                p-6
-                rounded-2xl
-                bg-[#373F51]
-                text-[#D8DBE2]
-                hover:text-[#58A4B0]
-                transition
+                  group
+                  relative
+                  overflow-hidden
+                  flex
+                  items-center
+                  gap-3
+                  px-4
+                  py-4
+                  rounded-xl
+                  border
+                  border-white/10
+                  bg-[#373F51]/50
+                  text-[#D8DBE2]
+                  transition-all
+                  duration-300
+                  hover:border-[#58A4B0]/50
+                  hover:bg-[#58A4B0]/10
                 "
-
               >
 
+                {/* Hover Glow */}
 
-                <div className="
-                text-3xl
-                font-bold
-                ">
+                <div
+                  className="
+                    absolute
+                    inset-0
+                    bg-[#58A4B0]/5
+                    opacity-0
+                    group-hover:opacity-100
+                    transition
+                  "
+                />
+
+
+                {/* Icon */}
+
+                <div
+                  className="
+                    relative
+                    w-9
+                    h-9
+                    shrink-0
+                    flex
+                    items-center
+                    justify-center
+                    rounded-lg
+                    bg-[#1B1B1E]
+                    text-[#58A4B0]
+                    border
+                    border-white/5
+                    text-lg
+                    font-bold
+                    transition
+                    duration-300
+                    group-hover:scale-110
+                  "
+                >
 
                   {item.icon}
 
                 </div>
 
 
+                {/* Text */}
 
-                <span className="
-                font-semibold
-                ">
+                <div className="relative text-left">
 
-                  {item.name}
+                  <p
+                    className="
+                      text-sm
+                      font-semibold
+                      text-[#D8DBE2]
+                      group-hover:text-[#58A4B0]
+                      transition
+                    "
+                  >
+                    {item.name}
+                  </p>
 
-                </span>
+                  <p
+                    className="
+                      text-[10px]
+                      text-[#536174]
+                      mt-0.5
+                    "
+                  >
+                    Connect
+                  </p>
 
+                </div>
+
+
+                {/* Arrow */}
+
+                <ArrowUpRight
+                  size={14}
+                  className="
+                    relative
+                    ml-auto
+                    text-[#536174]
+                    opacity-0
+                    -translate-x-1
+                    translate-y-1
+                    group-hover:opacity-100
+                    group-hover:translate-x-0
+                    group-hover:translate-y-0
+                    group-hover:text-[#58A4B0]
+                    transition-all
+                    duration-300
+                  "
+                />
 
               </motion.a>
 
-
             ))}
-
 
           </div>
 
 
-        </motion.div>
+          {/* Email Address */}
 
+          <div
+            className="
+              mt-8
+              text-center
+            "
+          >
+
+            <a
+              href="mailto:limarahimzai@gmail.com"
+              className="
+                text-sm
+                text-[#536174]
+                hover:text-[#58A4B0]
+                transition
+              "
+            >
+              limarahimzai@gmail.com
+            </a>
+
+          </div>
+
+        </motion.div>
 
       </div>
 
-
     </section>
-
   );
-
 }
-
 
 export default Contact;
